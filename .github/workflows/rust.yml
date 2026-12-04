@@ -20,11 +20,11 @@ jobs:
     env:
       RUSTFLAGS: -D warnings
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: argumentcomputer/ci-workflows
       - uses: ./.github/actions/ci-env
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - uses: taiki-e/install-action@nextest
       - uses: Swatinem/rust-cache@v2
@@ -44,17 +44,17 @@ jobs:
     env:
       RUSTFLAGS: -D warnings
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
       with:
         repository: argumentcomputer/ci-workflows
     - uses: ./.github/actions/ci-env
     - uses: ./.github/actions/install-deps
       with:
         packages: 'pkg-config libssl-dev protobuf-compiler libprotobuf-dev'
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
       with:
         path: ${{ github.workspace }}/bellpepper
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
       with:
         repository: argumentcomputer/lurk-rs
         path: ${{ github.workspace }}/lurk
@@ -75,7 +75,7 @@ jobs:
   clippy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
@@ -97,7 +97,7 @@ jobs:
           - "bellpepper-core"
           - "bellpepper"
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: Install rustup
       uses: actions-rs/toolchain@v1
       with:
